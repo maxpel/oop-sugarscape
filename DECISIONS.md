@@ -32,3 +32,20 @@ The unit in brackets is where the decision was made.
 - **Options:** a plotting library; a window; plain text.
 - **Choice:** text with colour codes, and `--plain` for terminals without colours.
 - **Follows:** no dependencies to install. The model itself never prints: only `run.py` does.
+
+## 5. An agent can stay where it is (unit 3)
+
+- **Decide:** which cells an agent may move to.
+- **Options:** only the cells it sees; those plus its own cell.
+- **Choice:** its own cell counts too, at distance 0, and so do cells it sees that are free.
+  Ties go to the nearest cell, then are broken at random. This follows the specification of
+  rule M in Izquierdo et al. (2009), appendix B, which summarises the book.
+- **Follows:** an agent on the best cell in view stays and eats what grew back.
+
+## 6. The model moves the agents (unit 3)
+
+- **Decide:** who carries out rule M, the agent or the model?
+- **Options:** `agent.move(model)`; `model.move(agent)`.
+- **Choice:** the model, because it holds the grid and knows which cells are taken.
+- **Follows:** the agent stores its position, and so does the grid (`occupant`). Two copies
+  of one fact must always agree. Unit 5 comes back to this.
