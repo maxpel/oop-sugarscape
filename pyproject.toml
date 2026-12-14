@@ -1,0 +1,6 @@
+[project]
+name = "sugarscape"
+version = "0.1.0"
+description = "Sugarscape, built step by step for a course on object-oriented programming"
+requires-python = ">=3.11"
+license = {text = "MIT"}
