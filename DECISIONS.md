@@ -49,3 +49,25 @@ The unit in brackets is where the decision was made.
 - **Choice:** the model, because it holds the grid and knows which cells are taken.
 - **Follows:** the agent stores its position, and so does the grid (`occupant`). Two copies
   of one fact must always agree. Unit 5 comes back to this.
+
+## 7. Only eat() changes an agent's sugar (unit 4)
+
+- **Decide:** how to keep a living agent's sugar above zero.
+- **Options:** trust every caller; check after each step; let the agent guard its own sugar.
+- **Choice:** `sugar` is a read-only property, and `eat()` is the only way to change it. An
+  agent left with zero or less sugar dies, as in the specification of rule M.
+- **Follows:** `agent.sugar = 100` raises an error, and the tests check the rule after every step.
+
+## 8. One random generator, owned by the model (unit 4)
+
+- **Decide:** where chance comes from.
+- **Options:** the `random` module everywhere; one `random.Random(seed)` per model.
+- **Choice:** one generator per model, used for placing agents, their order and ties.
+- **Follows:** the same seed gives the same run, so a run can be repeated and tested.
+
+## 9. The dead leave after the loop (unit 4)
+
+- **Decide:** when a dead agent is removed.
+- **Options:** at once, inside the loop over the agents; after the loop.
+- **Choice:** after the loop. Removing items from a list while looping over it skips some.
+- **Follows:** a dead agent keeps its cell until the end of the step.

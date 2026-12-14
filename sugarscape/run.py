@@ -13,10 +13,11 @@ def main(argv=None):
     parser.add_argument("--size", type=int, default=50, help="cells per side")
     parser.add_argument("--agents", type=int, default=250, help="agents at the start")
     parser.add_argument("--steps", type=int, default=50, help="steps to run")
+    parser.add_argument("--seed", type=int, default=None, help="same seed, same run")
     parser.add_argument("--delay", type=float, default=0.1, help="pause between steps")
     parser.add_argument("--plain", action="store_true", help="no colours")
     args = parser.parse_args(argv)
-    model = Model(args.size, args.agents)
+    model = Model(args.size, args.agents, seed=args.seed)
     for _ in range(args.steps):
         model.step()
         positions = [(agent.x, agent.y) for agent in model.agents]
